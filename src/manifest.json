@@ -1,0 +1,56 @@
+{
+  "manifest_version": 3,
+  "name": "ContextTranslate 语境网页翻译",
+  "version": "0.1.0",
+  "description": "实时高效、无损网页结构的语境化网页翻译扩展，默认双语对照，支持译文替换与智能提示。",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup/index.html",
+    "default_title": "ContextTranslate 语境网页翻译",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "options_page": "options/index.html",
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "toggle-translate": {
+      "suggested_key": {
+        "default": "Alt+T"
+      },
+      "description": "开启或关闭当前网页翻译"
+    },
+    "toggle-mode": {
+      "suggested_key": {
+        "default": "Alt+Shift+T"
+      },
+      "description": "切换双语对照 / 译文替换模式"
+    }
+  }
+}
